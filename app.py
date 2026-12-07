@@ -8,7 +8,7 @@ from datetime import date, datetime, time as dtime
 
 import pandas as pd
 import streamlit as st
-
+from streamlit_carousel import carousel
 import backend as B
 
 st.set_page_config(page_title="RoomBook", page_icon="🏢", layout="wide")
@@ -73,10 +73,14 @@ def login_page():
         for t in ["Conflict-free scheduling", "Conference Room, Project Room and more",
                   "Live availability by date and time", "Notifications and meeting reminders"]:
             st.markdown("✅ " + t)
-        pics = st.columns(3)
-        for col, name in zip(pics, ["bedroom.jpg", "training_hall.jpg", "conference_room.jpg"]):
-            if os.path.exists(path("images/" + name)):
-                col.image(path("images/" + name))
+ carousel(
+            items=[
+                {"title": "Bedroom Suite", "text": "Quiet & comfortable rest space", "img": path("images/bedroom.jpg")},
+                {"title": "Training Hall", "text": "Large capacity for workshops", "img": path("images/training_hall.jpg")},
+                {"title": "Conference Room", "text": "Equipped for team meetings", "img": path("images/conference_room.jpg")},
+            ],
+            interval=3000,
+        )
     with right:
         with st.container(border=True):
             st.subheader("Login")
