@@ -73,7 +73,7 @@ def login_page():
         for t in ["Conflict-free scheduling", "Conference Room, Project Room and more",
                   "Live availability by date and time", "Notifications and meeting reminders"]:
             st.markdown("✅ " + t)
- carousel(
+        carousel(
             items=[
                 {"title": "Bedroom Suite", "text": "Quiet & comfortable rest space", "img": path("images/bedroom.jpg")},
                 {"title": "Training Hall", "text": "Large capacity for workshops", "img": path("images/training_hall.jpg")},
